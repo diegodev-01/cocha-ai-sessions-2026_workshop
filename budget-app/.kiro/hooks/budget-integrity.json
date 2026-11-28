@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validar tipos y cálculos al guardar componentes",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "Revisa los archivos modificados en src/components, src/services o src/types siguiendo .kiro/steering/frontend-stack.md y .kiro/steering/architecture.md. Verifica que no haya tipos 'any', que los montos se validen y ejecuta `npx astro check` para confirmar que no hay errores de tipos."
+      },
+      "description": "Ejecuta una comprobación rápida de TypeScript y build cuando se modifica un componente o servicio del presupuesto.",
+      "matcher": "^src/(components/.*\\.tsx|services/.*\\.ts|types/.*\\.ts)$",
+      "enabled": true
+    }
+  ]
+}
