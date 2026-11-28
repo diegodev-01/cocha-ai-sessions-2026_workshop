@@ -1,0 +1,1915 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haz tu primera web con Kiro | Cocha AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cocha-orange: #f26430;
+        --cocha-orange-glow: rgba(242, 100, 48, 0.38);
+        --cocha-copper: #b86b61;
+        --cocha-bg: #09090b;
+        --cocha-surface: #121216;
+        --cocha-border: rgba(255, 255, 255, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+        user-select: none;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--cocha-bg);
+        color: #f4f4f5;
+        font-family: "Inter", system-ui, sans-serif;
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      .font-display {
+        font-family: "Space Grotesk", "Inter", sans-serif;
+      }
+
+      .font-mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Fondo de grilla sutil tipo circuito */
+      .tech-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(242, 100, 48, 0.05) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(184, 107, 97, 0.05) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+      }
+
+      /* Animaciones HUD para el logo Cocha AI */
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes spinReverse {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      @keyframes floatHat {
+        0%,
+        100% {
+          transform: rotate(-18deg) translateY(0px);
+        }
+        50% {
+          transform: rotate(-14deg) translateY(-5px);
+        }
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 12px rgba(242, 100, 48, 0.35));
+        }
+        50% {
+          filter: drop-shadow(0 0 26px rgba(242, 100, 48, 0.7));
+        }
+      }
+
+      .hud-ring-cw {
+        transform-origin: 185px 128px;
+        animation: spinSlow 18s linear infinite;
+      }
+
+      .hud-ring-ccw {
+        transform-origin: 185px 128px;
+        animation: spinReverse 12s linear infinite;
+      }
+
+      .hat-float {
+        overflow: visible;
+        z-index: 20;
+        animation: floatHat 4s ease-in-out infinite;
+      }
+
+      .brand-glow {
+        animation: pulseGlow 4s ease-in-out infinite;
+      }
+
+      /* Sistema de diapositivas con transiciones 3D suaves */
+      .slides-viewport {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        perspective: 1400px;
+        overflow: hidden;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 2.2rem 3.5rem 5rem 3.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(60px, 0, -80px) rotateY(-6deg) scale(0.96);
+        transition:
+          opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .slide.prev {
+        transform: translate3d(-60px, 0, -80px) rotateY(6deg) scale(0.96);
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      }
+
+      /* Entrada escalonada de elementos dentro de la slide activa */
+      .slide .stagger {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .slide.active .stagger {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .slide.active .stagger-1 {
+        transition-delay: 0.08s;
+      }
+      .slide.active .stagger-2 {
+        transition-delay: 0.16s;
+      }
+      .slide.active .stagger-3 {
+        transition-delay: 0.24s;
+      }
+      .slide.active .stagger-4 {
+        transition-delay: 0.32s;
+      }
+      .slide.active .stagger-5 {
+        transition-delay: 0.4s;
+      }
+
+      /* Tarjetas con brillo e inclinación interactiva */
+      .cocha-card {
+        background: linear-gradient(
+          145deg,
+          rgba(24, 24, 30, 0.9),
+          rgba(14, 14, 18, 0.95)
+        );
+        border: 1px solid var(--cocha-border);
+        border-radius: 1.15rem;
+        backdrop-filter: blur(12px);
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .cocha-card:hover {
+        border-color: rgba(242, 100, 48, 0.55);
+        box-shadow: 0 14px 36px -10px rgba(242, 100, 48, 0.22);
+        transform: translateY(-3px);
+      }
+
+      .cocha-pill {
+        background: rgba(242, 100, 48, 0.12);
+        border: 1px solid rgba(242, 100, 48, 0.35);
+        color: #ff8a5c;
+      }
+
+      /* Scrollbar sutil en bloques de código */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.03);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(242, 100, 48, 0.45);
+        border-radius: 9999px;
+      }
+
+      @media (max-width: 768px) {
+        .slide {
+          padding: 1.25rem 1.25rem 4.8rem 1.25rem;
+          overflow-y: auto;
+          justify-content: flex-start;
+        }
+      }
+
+      .slide-watermark {
+        position: fixed;
+        left: 1.5rem;
+        bottom: 1.25rem;
+        z-index: 40;
+        width: 15rem;
+        height: auto;
+        opacity: 0.7;
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+
+      @media (max-width: 768px) {
+        .slide-watermark {
+          left: 1rem;
+          bottom: 1rem;
+          width: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="tech-grid">
+    <!-- Canvas animado de partículas y conexiones tipo circuito -->
+    <canvas
+      id="circuit-canvas"
+      class="fixed inset-0 pointer-events-none z-0"
+    ></canvas>
+
+    <!-- Barra superior minimalista con marca Cocha AI -->
+    <header
+      class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 md:px-10 py-3.5 pointer-events-none"
+    >
+      <div
+        class="flex items-center gap-3 pointer-events-auto cursor-pointer"
+        onclick="goToSlide(0)"
+        title="Volver al inicio"
+      >
+        <!-- Mini logo Cocha AI -->
+        <svg
+          width="118"
+          height="32"
+          viewBox="0 0 980 245"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Cocha AI"
+        >
+          <path
+            d="M108 188C61 188 26 153 26 108C26 63 61 28 108 28C139 28 164 43 177 67L143 86C136 73 123 65 108 65C82 65 65 84 65 108C65 132 82 151 108 151C123 151 136 143 143 130L177 149C164 173 139 188 108 188Z"
+            fill="#F26430"
+          />
+          <circle cx="242" cy="116" r="56" stroke="#B86B61" stroke-width="5" />
+          <circle cx="242" cy="116" r="36" stroke="#F26430" stroke-width="24" />
+          <path
+            d="M385 188C338 188 305 154 305 112C305 70 338 36 385 36C414 36 438 49 450 71L417 89C410 77 398 70 385 70C360 70 343 88 343 112C343 136 360 154 385 154C398 154 410 147 417 135L450 153C438 175 414 188 385 188Z"
+            fill="#F26430"
+          />
+          <path
+            d="M466 28H504V82C514 69 529 62 547 62C579 62 601 84 601 119V186H563V125C563 106 552 95 535 95C517 95 504 107 504 127V186H466V28Z"
+            fill="#F26430"
+          />
+          <path
+            d="M681 188C643 188 616 160 616 124C616 88 643 60 681 60C701 60 717 68 727 81V63H764V186H727V168C717 180 701 188 681 188ZM690 154C711 154 727 140 727 124C727 108 711 94 690 94C669 94 654 108 654 124C654 140 669 154 690 154Z"
+            fill="#F26430"
+          />
+          <!-- Sombrero cochabambino -->
+          <g transform="translate(705, 8) rotate(22)">
+            <ellipse
+              cx="64"
+              cy="64"
+              rx="60"
+              ry="20"
+              fill="#FFFFFF"
+              stroke="#09090b"
+              stroke-width="5"
+            />
+            <path
+              d="M26 60L33 14C35 7 93 7 95 14L102 60C82 68 46 68 26 60Z"
+              fill="#FFFFFF"
+              stroke="#09090b"
+              stroke-width="5"
+            />
+            <path
+              d="M27 52C47 60 81 60 101 52L102 61C82 69 46 69 26 61Z"
+              fill="#09090b"
+            />
+            <path
+              d="M56 58L47 36L57 46L64 31L71 46L81 36L72 58Z"
+              fill="#09090b"
+            />
+          </g>
+          <path
+            d="M843 32H886L942 186H901L890 153H838L827 186H787L843 32ZM849 121H879L864 75L849 121Z"
+            fill="#F26430"
+          />
+          <rect x="945" y="32" width="35" height="154" fill="#F26430" />
+        </svg>
+        <span
+          class="hidden sm:inline-block text-xs font-mono uppercase tracking-widest text-zinc-400 border-l border-zinc-800 pl-3"
+        >
+          Taller Práctico · AWS &amp; Spec-Driven Dev with Kiro
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <span
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-zinc-900/90 border border-zinc-800 text-zinc-300"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#F26430] animate-ping"></span>
+          <span>$0 · Sin tarjeta AWS</span>
+        </span>
+      </div>
+    </header>
+
+    <object
+      class="slide-watermark"
+      data="./logo-kiro.svg"
+      type="image/svg+xml"
+      title="Kiro Mascot Glitch Scanner"
+      aria-label="Kiro Mascot Glitch Scanner"
+      tabindex="-1"
+    ></object>
+
+    <!-- Escenario Principal de Slides -->
+    <main class="slides-viewport" id="slides-container">
+      <!-- ==================== SLIDE 1: PORTADA ==================== -->
+      <section class="slide active" data-title="Portada">
+        <div
+          class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="stagger stagger-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full cocha-pill text-xs font-mono font-semibold uppercase tracking-wider"
+            >
+              <span>Comunidad Cocha AI</span>
+              <span>•</span>
+              <span>Live Workshop</span>
+            </div>
+
+            <!-- Logo horizontal animado de Cocha AI (con fallback a LOGO-2 (1).png si existe) -->
+            <div class="stagger stagger-2 brand-glow">
+              <svg
+                class="w-full max-w-[440px] h-auto z-10 overflow-visible"
+                viewBox="0 0 1050 265"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Logo Cocha AI"
+              >
+                <!-- C -->
+                <path
+                  d="M98 205C46 205 10 168 10 120C10 72 46 35 98 35C131 35 158 51 172 77L136 97C128 83 114 74 98 74C70 74 51 94 51 120C51 146 70 166 98 166C114 166 128 157 136 143L172 163C158 189 131 205 98 205Z"
+                  fill="#F26430"
+                />
+
+                <!-- Líneas de circuito cobre izquierda/derecha alrededor de la 'o' -->
+                <path
+                  d="M52 246H122L146 222"
+                  stroke="#B86B61"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="16"
+                  y="236"
+                  width="36"
+                  height="18"
+                  rx="3"
+                  stroke="#B86B61"
+                  stroke-width="4.5"
+                />
+                <path
+                  d="M236 42H272L294 64H324"
+                  stroke="#B86B61"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="324"
+                  y="54"
+                  width="22"
+                  height="20"
+                  rx="3"
+                  stroke="#B86B61"
+                  stroke-width="4.5"
+                />
+
+                <!-- Anillos HUD rotatorios alrededor de la 'o' -->
+                <g class="hud-ring-cw">
+                  <circle
+                    cx="185"
+                    cy="128"
+                    r="76"
+                    stroke="#B86B61"
+                    stroke-width="5"
+                    stroke-dasharray="140 55 90 45"
+                  />
+                  <path
+                    d="M185 38A90 90 0 0 1 273 110L258 113A75 75 0 0 0 185 53Z"
+                    fill="#B86B61"
+                  />
+                  <path
+                    d="M185 218A90 90 0 0 1 97 146L112 143A75 75 0 0 0 185 203Z"
+                    fill="#B86B61"
+                  />
+                </g>
+                <g class="hud-ring-ccw">
+                  <circle
+                    cx="185"
+                    cy="128"
+                    r="62"
+                    stroke="#B86B61"
+                    stroke-width="3"
+                    stroke-dasharray="4 8"
+                  />
+                  <circle
+                    cx="185"
+                    cy="128"
+                    r="52"
+                    stroke="#B86B61"
+                    stroke-width="8"
+                    stroke-dasharray="28 12"
+                  />
+                </g>
+
+                <!-- Letra 'o' naranja -->
+                <circle
+                  cx="185"
+                  cy="128"
+                  r="35"
+                  stroke="#F26430"
+                  stroke-width="25"
+                />
+
+                <!-- c -->
+                <path
+                  d="M352 205C302 205 267 170 267 126C267 82 302 47 352 47C383 47 408 61 421 84L386 103C378 90 366 83 352 83C325 83 307 101 307 126C307 151 325 169 352 169C366 169 378 162 386 149L421 168C408 191 383 205 352 205Z"
+                  fill="#F26430"
+                />
+
+                <!-- h -->
+                <path
+                  d="M438 35H479V93C490 79 506 71 525 71C559 71 583 94 583 132V203H542V138C542 118 530 106 512 106C493 106 479 119 479 140V203H438V35Z"
+                  fill="#F26430"
+                />
+
+                <!-- a -->
+                <path
+                  d="M671 205C630 205 601 176 601 138C601 100 630 71 671 71C692 71 709 80 720 93V74H760V203H720V184C709 197 692 205 671 205ZM681 170C703 170 720 155 720 138C720 121 703 106 681 106C658 106 642 121 642 138C642 155 658 170 681 170Z"
+                  fill="#F26430"
+                />
+
+                <!-- Sombrero blanco cochabambino sobre la 'a' -->
+                <g class="hat-float" transform="translate(700, 12) rotate(40)">
+                  <ellipse
+                    cx="68"
+                    cy="68"
+                    rx="64"
+                    ry="22"
+                    fill="#FFFFFF"
+                    stroke="#09090b"
+                    stroke-width="5"
+                  />
+                  <path
+                    d="M28 63L36 14C38 6 98 6 100 14L108 63C86 72 50 72 28 63Z"
+                    fill="#FFFFFF"
+                    stroke="#09090b"
+                    stroke-width="5"
+                  />
+                  <ellipse
+                    cx="68"
+                    cy="14"
+                    rx="32"
+                    ry="9"
+                    fill="#FFFFFF"
+                    stroke="#09090b"
+                    stroke-width="4"
+                  />
+                  <path
+                    d="M29 55C50 64 86 64 107 55L108 64C86 73 50 73 28 64Z"
+                    fill="#09090b"
+                  />
+                  <path
+                    d="M59 61L49 38L60 49L68 32L76 49L87 38L77 61Z"
+                    fill="#09090b"
+                  />
+                </g>
+
+                <!-- AI -->
+                <path
+                  d="M846 39H892L952 203H908L896 168H840L828 203H786L846 39ZM852 134H884L868 85L852 134Z"
+                  fill="#F26430"
+                />
+                <rect x="962" y="39" width="38" height="164" fill="#F26430" />
+              </svg>
+            </div>
+
+            <h1
+              class="stagger stagger-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white"
+            >
+              Haz tu primera web con <span class="text-[#F26430]">Kiro</span>
+            </h1>
+
+            <p
+              class="stagger stagger-4 text-lg sm:text-xl text-zinc-300 max-w-2xl leading-relaxed"
+            >
+              Construye una app de
+              <strong class="text-white">Presupuestos Mensuales</strong> con
+              <span class="text-[#ff8a5c] font-semibold">Astro + React</span>,
+              buenas prácticas de
+              <span class="text-[#ff8a5c] font-semibold"
+                >Spec-Driven Development</span
+              >
+              y despliegue Serverless local con
+              <span class="text-white font-semibold">AWS Emulator</span>.
+            </p>
+
+            <div class="stagger stagger-5 flex flex-wrap gap-2.5 pt-2">
+              <span
+                class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200"
+                >⚡ Kiro IDE</span
+              >
+              <span
+                class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200"
+                >🚀 Astro 5 + React 19</span
+              >
+              <span
+                class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200"
+                >📐 Spec-Driven Dev</span
+              >
+              <span
+                class="px-3.5 py-1.5 rounded-lg bg-[#F26430]/15 border border-[#F26430]/40 text-xs font-mono text-[#ff8a5c]"
+                >☁️ AWS Emulator ($0)</span
+              >
+            </div>
+          </div>
+
+          <!-- Tarjeta derecha con preview interactiva del spec -->
+          <div class="lg:col-span-5 stagger stagger-4">
+            <div class="cocha-card p-6 relative overflow-hidden">
+              <div
+                class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="text-xs font-mono text-zinc-400"
+                  >.kiro/specs/presupuesto-mensual/</span
+                >
+              </div>
+
+              <div class="space-y-3 font-mono text-xs sm:text-sm">
+                <div
+                  class="p-3 rounded-lg bg-zinc-950/90 border border-zinc-800/90 flex items-center justify-between"
+                >
+                  <span class="text-zinc-300">1. requirements.md</span>
+                  <span
+                    class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-xs"
+                    >Historias &amp; Criterios</span
+                  >
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-zinc-950/90 border border-zinc-800/90 flex items-center justify-between"
+                >
+                  <span class="text-zinc-300">2. design.md</span>
+                  <span
+                    class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 text-xs"
+                    >BudgetRepository</span
+                  >
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-zinc-950/90 border border-zinc-800/90 flex items-center justify-between"
+                >
+                  <span class="text-zinc-300">3. tasks.md</span>
+                  <span
+                    class="px-2 py-0.5 rounded bg-[#F26430]/20 text-[#ff8a5c] text-xs"
+                    >5 Tareas Ejecutables</span
+                  >
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-[#F26430]/10 border border-[#F26430]/35 text-zinc-200 text-xs leading-relaxed"
+                >
+                  <strong class="text-[#ff8a5c]">Meta del taller:</strong> Pasar
+                  de una idea en lenguaje natural a una web desacoplada y lista
+                  para la nube en 60 minutos.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: SIN BACKEND + MENTALIDAD SERVERLESS ==================== -->
+      <section class="slide" data-title="¿Por qué empezar sin backend?">
+        <div class="max-w-6xl mx-auto w-full space-y-6">
+          <div class="stagger stagger-1">
+            <span
+              class="text-xs font-mono uppercase tracking-widest text-[#F26430]"
+              >01 · Arquitectura Pragmática</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-1"
+            >
+              ¿Por qué empezar <span class="text-[#F26430]">sin backend</span>?
+            </h2>
+            <p class="text-zinc-400 mt-2 text-base sm:text-lg">
+              Cero fricción en el taller hoy, arquitectura lista para AWS
+              Serverless mañana.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Columna Izquierda: Vibe coding con backend prematuro -->
+            <div class="stagger stagger-2 cocha-card p-6 border-red-500/20">
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-mono font-semibold"
+                  >❌ Trampa común en talleres</span
+                >
+                <span class="text-xs font-mono text-zinc-500"
+                  >Fricción alta</span
+                >
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">
+                Meter servidores y cuentas desde el minuto 1
+              </h3>
+              <ul class="space-y-2.5 text-sm text-zinc-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-400 font-bold">•</span>
+                  <span
+                    >Errores de CORS, puertos ocupados y variables
+                    <code class="text-zinc-200">.env</code> rotas.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-400 font-bold">•</span>
+                  <span
+                    >Pedir tarjetas de crédito o cuentas cloud frena a quienes
+                    hacen su primera web.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-400 font-bold">•</span>
+                  <span
+                    ><strong>Vibe coding caótico:</strong> lógica de datos
+                    mezclada dentro de los botones de React.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Columna Derecha: Enfoque Cocha AI / Kiro -->
+            <div class="stagger stagger-3 cocha-card p-6 border-[#F26430]/40">
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="px-3 py-1 rounded-full cocha-pill text-xs font-mono font-semibold"
+                  >✅ Enfoque Kiro + Serverless</span
+                >
+                <span class="text-xs font-mono text-emerald-400"
+                  >$0 · 100% Portátil</span
+                >
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">
+                UI desacoplada mediante
+                <code class="text-[#ff8a5c]">BudgetRepository</code>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-zinc-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#F26430] font-bold">•</span>
+                  <span
+                    ><strong>Hoy:</strong>
+                    <code class="text-zinc-200">localStorageRepo.ts</code>
+                    guarda todo en el navegador al instante.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#F26430] font-bold">•</span>
+                  <span
+                    ><strong>Mañana:</strong> Cambias una sola clase para
+                    conectar
+                    <strong class="text-white"
+                      >API Gateway + Lambda + DynamoDB</strong
+                    >
+                    sin tocar la UI.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#F26430] font-bold">•</span>
+                  <span
+                    ><strong>Cierre hoy:</strong> Subimos el build estático
+                    <code class="text-zinc-200">dist/</code> a S3 local con
+                    <strong>AWS Emulator</strong>.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Diagrama de flujo visual interactivo -->
+          <div class="stagger stagger-4 cocha-card p-5">
+            <div
+              class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+            >
+              <div
+                class="flex-1 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 w-full"
+              >
+                <div class="text-xs font-mono text-zinc-400">
+                  Capa Visual (Astro + React)
+                </div>
+                <div class="font-bold text-white mt-0.5">
+                  BudgetSummary · ExpenseForm
+                </div>
+              </div>
+              <div class="text-[#F26430] font-mono font-bold text-lg">
+                ⇄ Contrato TS
+              </div>
+              <div
+                class="flex-1 p-3.5 rounded-xl bg-[#F26430]/10 border border-[#F26430]/45 w-full"
+              >
+                <div class="text-xs font-mono text-[#ff8a5c]">
+                  Interfaz Desacoplada
+                </div>
+                <div class="font-bold text-white mt-0.5">BudgetRepository</div>
+              </div>
+              <div class="text-[#F26430] font-mono font-bold text-lg">
+                → Plug &amp; Play
+              </div>
+              <div
+                class="flex-1 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 w-full"
+              >
+                <div class="text-xs font-mono text-emerald-400">
+                  Implementación
+                </div>
+                <div class="font-bold text-white mt-0.5">
+                  localStorage (Hoy) / AWS (Mañana)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: BUENAS PRÁCTICAS DE SPEC EN KIRO ==================== -->
+      <section class="slide" data-title="Buenas Prácticas en Kiro">
+        <div class="max-w-6xl mx-auto w-full space-y-6">
+          <div class="stagger stagger-1">
+            <span
+              class="text-xs font-mono uppercase tracking-widest text-[#F26430]"
+              >02 · Spec-Driven Development</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-1"
+            >
+              Los 3 pilares de <span class="text-[#F26430]">.kiro/</span>
+            </h2>
+            <p class="text-zinc-400 mt-2">
+              No improvises prompts gigantes: dale contexto persistente,
+              especifica antes de codificar y automatiza validaciones.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Pilar 1: Steering -->
+            <div
+              class="stagger stagger-2 cocha-card p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="w-11 h-11 rounded-xl bg-[#F26430]/15 border border-[#F26430]/40 flex items-center justify-center text-xl mb-4"
+                >
+                  🧭
+                </div>
+                <div class="text-xs font-mono text-[#ff8a5c] mb-1">
+                  .kiro/steering/
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  1. Steering Files
+                </h3>
+                <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                  Reglas permanentes que Kiro lee automáticamente para respetar
+                  tu stack y arquitectura sin repetirlo en cada mensaje.
+                </p>
+              </div>
+              <div
+                class="space-y-1.5 font-mono text-xs bg-zinc-950 p-3.5 rounded-xl border border-zinc-800"
+              >
+                <div class="text-emerald-400">
+                  ✓ architecture.md <span class="text-zinc-500">(always)</span>
+                </div>
+                <div class="text-emerald-400">
+                  ✓ frontend-stack.md
+                  <span class="text-zinc-500">(always)</span>
+                </div>
+                <div class="text-amber-300">
+                  ✓ serverless-s3.md
+                  <span class="text-zinc-500">(fileMatch)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilar 2: Specs -->
+            <div
+              class="stagger stagger-3 cocha-card p-6 flex flex-col justify-between border-[#F26430]/45"
+            >
+              <div>
+                <div
+                  class="w-11 h-11 rounded-xl bg-[#F26430]/20 border border-[#F26430]/50 flex items-center justify-center text-xl mb-4"
+                >
+                  📐
+                </div>
+                <div class="text-xs font-mono text-[#ff8a5c] mb-1">
+                  .kiro/specs/presupuesto-mensual/
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  2. Specs Estructurados
+                </h3>
+                <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                  Divide el desarrollo en tres documentos auditables antes de
+                  tocar componentes:
+                </p>
+              </div>
+              <div
+                class="space-y-2 font-mono text-xs bg-zinc-950 p-3.5 rounded-xl border border-zinc-800"
+              >
+                <div class="flex justify-between">
+                  <span class="text-white">requirements.md</span
+                  ><span class="text-zinc-400">Qué &amp; Criterios</span>
+                </div>
+                <div class="text-center text-[#F26430]">↓</div>
+                <div class="flex justify-between">
+                  <span class="text-white">design.md</span
+                  ><span class="text-zinc-400">Tipos &amp; Contratos</span>
+                </div>
+                <div class="text-center text-[#F26430]">↓</div>
+                <div class="flex justify-between">
+                  <span class="text-white">tasks.md</span
+                  ><span class="text-zinc-400">Checklist paso a paso</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilar 3: Hooks -->
+            <div
+              class="stagger stagger-4 cocha-card p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="w-11 h-11 rounded-xl bg-[#F26430]/15 border border-[#F26430]/40 flex items-center justify-center text-xl mb-4"
+                >
+                  🪝
+                </div>
+                <div class="text-xs font-mono text-[#ff8a5c] mb-1">
+                  .kiro/hooks/
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  3. Agent Hooks
+                </h3>
+                <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                  Disparadores automáticos que reaccionan cuando guardas
+                  archivos clave para evitar errores de tipos o reglas rotas.
+                </p>
+              </div>
+              <div
+                class="font-mono text-xs bg-zinc-950 p-3.5 rounded-xl border border-zinc-800 space-y-1.5"
+              >
+                <div class="text-zinc-400">
+                  Evento: <span class="text-white">fileEdited</span>
+                </div>
+                <div class="text-zinc-400">
+                  Regex:
+                  <span class="text-[#ff8a5c]"
+                    >^src/(components|services|types)/.*\.(ts|tsx)$</span
+                  >
+                </div>
+                <div class="text-emerald-400">
+                  Acción: Revisar tipos + astro check
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: ESTRUCTURA INTERACTIVA DEL PROYECTO ==================== -->
+      <section class="slide" data-title="Estructura del Proyecto">
+        <div class="max-w-6xl mx-auto w-full space-y-5">
+          <div class="stagger stagger-1">
+            <span
+              class="text-xs font-mono uppercase tracking-widest text-[#F26430]"
+              >03 · Anatomía del Repositorio</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-white mt-1"
+            >
+              Explora
+              <span class="text-[#F26430]">kiro-presupuesto-serverless</span>
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base mt-1">
+              Haz clic en cualquier archivo de la izquierda para inspeccionar su
+              propósito en el taller.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Árbol de archivos interactivo -->
+            <div
+              class="stagger stagger-2 lg:col-span-5 cocha-card p-5 font-mono text-xs sm:text-sm space-y-1.5"
+            >
+              <div class="text-zinc-400 pb-2 border-b border-zinc-800 mb-2">
+                📁 kiro-presupuesto-serverless/
+              </div>
+
+              <button
+                onclick="selectRepoFile('steering')"
+                id="btn-file-steering"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg bg-[#F26430]/20 border border-[#F26430]/50 text-white transition"
+              >
+                📂 .kiro/steering/*.md
+              </button>
+              <button
+                onclick="selectRepoFile('specs')"
+                id="btn-file-specs"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-800/80 border border-transparent text-zinc-300 transition"
+              >
+                📂 .kiro/specs/presupuesto-mensual/
+              </button>
+              <button
+                onclick="selectRepoFile('hook')"
+                id="btn-file-hook"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-800/80 border border-transparent text-zinc-300 transition"
+              >
+                🪝 .kiro/hooks/budget-integrity.json
+              </button>
+              <button
+                onclick="selectRepoFile('types')"
+                id="btn-file-types"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-800/80 border border-transparent text-zinc-300 transition"
+              >
+                📘 src/types/budget.ts
+              </button>
+              <button
+                onclick="selectRepoFile('repo')"
+                id="btn-file-repo"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-800/80 border border-transparent text-zinc-300 transition"
+              >
+                🔌 src/services/budgetRepository.ts
+              </button>
+              <button
+                onclick="selectRepoFile('astro')"
+                id="btn-file-astro"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-800/80 border border-transparent text-zinc-300 transition"
+              >
+                🚀 src/pages/index.astro
+              </button>
+              <button
+                onclick="selectRepoFile('emulator')"
+                id="btn-file-emulator"
+                class="repo-btn w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-800/80 border border-transparent text-zinc-300 transition"
+              >
+                ☁️ scripts/deploy-s3-emulator.sh
+              </button>
+            </div>
+
+            <!-- Panel inspector derecho -->
+            <div
+              class="stagger stagger-3 lg:col-span-7 cocha-card p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span
+                    id="inspector-path"
+                    class="font-mono text-xs sm:text-sm text-[#ff8a5c] font-semibold"
+                    >.kiro/steering/architecture.md</span
+                  >
+                  <span
+                    id="inspector-badge"
+                    class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-xs"
+                    >Contexto Permanente</span
+                  >
+                </div>
+                <p
+                  id="inspector-desc"
+                  class="text-sm text-zinc-300 leading-relaxed mb-4"
+                >
+                  Define las reglas innegociables del proyecto: separar la
+                  interfaz visual de la persistencia y mantener los cálculos de
+                  saldo en funciones puras tipadas.
+                </p>
+                <pre
+                  id="inspector-code"
+                  class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 font-mono text-xs text-zinc-200 overflow-x-auto leading-relaxed"
+                >
+---
+inclusion: always
+---
+# Arquitectura del Proyecto
+- Separa estrictamente src/components/ de src/services/.
+- Cálculos de saldo y porcentaje en funciones puras.
+- BudgetRepository listo para localStorage hoy y AWS mañana.</pre
+                >
+              </div>
+              <div
+                class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 font-mono"
+              >
+                <span
+                  >Tip: Clona el repo con Astro ya instalado para ir directo a
+                  Kiro</span
+                >
+                <span class="text-[#F26430]">Cocha AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: TIMELINE DEL TALLER (60 MIN) ==================== -->
+      <section class="slide" data-title="Flujo en Vivo (60 min)">
+        <div class="max-w-6xl mx-auto w-full space-y-6">
+          <div class="stagger stagger-1">
+            <span
+              class="text-xs font-mono uppercase tracking-widest text-[#F26430]"
+              >04 · Agenda del Taller</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-1"
+            >
+              Flujo en vivo: <span class="text-[#F26430]">60 minutos</span>
+            </h2>
+            <p class="text-zinc-400 mt-1">
+              De cero a una web funcional en Astro + React y probada contra S3
+              local.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div
+              class="stagger stagger-1 cocha-card p-5 relative overflow-hidden"
+            >
+              <div class="text-xs font-mono text-[#F26430] font-bold mb-2">
+                00 – 10 MIN
+              </div>
+              <h3 class="font-bold text-white text-base mb-2">
+                1. Intro a Kiro
+              </h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Por qué el <em>vibe coding</em> sin estructura falla y cómo Kiro
+                ordena el desarrollo con Specs.
+              </p>
+              <div
+                class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-[#F26430] w-1/5"></div>
+              </div>
+            </div>
+
+            <div
+              class="stagger stagger-2 cocha-card p-5 relative overflow-hidden"
+            >
+              <div class="text-xs font-mono text-[#F26430] font-bold mb-2">
+                10 – 20 MIN
+              </div>
+              <h3 class="font-bold text-white text-base mb-2">
+                2. Steering &amp; Spec
+              </h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Revisamos <code class="text-zinc-200">steering/</code> y
+                generamos en vivo
+                <code class="text-zinc-200">requirements → design → tasks</code
+                >.
+              </p>
+              <div
+                class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-[#F26430] w-2/5"></div>
+              </div>
+            </div>
+
+            <div
+              class="stagger stagger-3 cocha-card p-5 relative overflow-hidden border-[#F26430]/50"
+            >
+              <div class="text-xs font-mono text-[#F26430] font-bold mb-2">
+                20 – 35 MIN
+              </div>
+              <h3 class="font-bold text-white text-base mb-2">
+                3. Build en Vivo
+              </h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Ejecutamos las tareas del Spec y levantamos la app de
+                presupuestos con Astro + React.
+              </p>
+              <div
+                class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-[#F26430] w-3/5"></div>
+              </div>
+            </div>
+
+            <div
+              class="stagger stagger-4 cocha-card p-5 relative overflow-hidden"
+            >
+              <div class="text-xs font-mono text-[#F26430] font-bold mb-2">
+                35 – 45 MIN
+              </div>
+              <h3 class="font-bold text-white text-base mb-2">
+                4. Hook en Acción
+              </h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Editamos un componente y vemos cómo el Hook valida tipos y
+                ejecuta <code class="text-zinc-200">astro check</code> solo.
+              </p>
+              <div
+                class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-[#F26430] w-4/5"></div>
+              </div>
+            </div>
+
+            <div
+              class="stagger stagger-5 cocha-card p-5 relative overflow-hidden bg-gradient-to-b from-[#F26430]/15 to-zinc-950 border-[#F26430]/50"
+            >
+              <div class="text-xs font-mono text-[#ff8a5c] font-bold mb-2">
+                45 – 60 MIN
+              </div>
+              <h3 class="font-bold text-white text-base mb-2">
+                5. AWS Emulator
+              </h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Empaquetamos <code class="text-zinc-200">dist/</code> y lo
+                sincronizamos a un bucket S3 emulado localmente a $0.
+              </p>
+              <div
+                class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-[#F26430] w-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: SIMULADOR INTERACTIVO AWS EMULATOR ==================== -->
+      <section class="slide" data-title="Cierre Serverless: AWS Emulator">
+        <div class="max-w-6xl mx-auto w-full space-y-5">
+          <div
+            class="stagger stagger-1 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+          >
+            <div>
+              <span
+                class="text-xs font-mono uppercase tracking-widest text-[#F26430]"
+                >05 · Cierre Cloud &amp; Serverless</span
+              >
+              <h2
+                class="font-display text-3xl sm:text-4xl font-bold text-white mt-1"
+              >
+                Demo Local con <span class="text-[#F26430]">AWS Emulator</span>
+              </h2>
+            </div>
+            <span
+              class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono"
+            >
+              Endpoint: https://127.0.0.1:9297
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Puntos clave -->
+            <div class="stagger stagger-2 lg:col-span-5 space-y-4">
+              <div class="cocha-card p-5 space-y-3">
+                <h3 class="font-bold text-white text-lg">
+                  ¿Por qué usarlo al final del taller?
+                </h3>
+                <ul class="space-y-2.5 text-sm text-zinc-300">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F26430] font-bold">▸</span>
+                    <span
+                      >Corre 100% en tu máquina,
+                      <strong>sin cuenta AWS ni créditos</strong>.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F26430] font-bold">▸</span>
+                    <span
+                      >Usa los mismos comandos oficiales del
+                      <strong>AWS CLI</strong> y SDKs.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F26430] font-bold">▸</span>
+                    <span
+                      >Prepara tu mentalidad Cloud para pasar luego a S3 +
+                      CloudFront o Lambda + DynamoDB.</span
+                    >
+                  </li>
+                </ul>
+                <div
+                  class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200"
+                >
+                  <strong>Nota importante:</strong> Vive en memoria para
+                  desarrollo y pruebas locales; no reemplaza políticas IAM ni
+                  seguridad en producción.
+                </div>
+              </div>
+
+              <!-- Botones interactivos para simular en vivo si falla internet -->
+              <div class="cocha-card p-4 space-y-2">
+                <div class="text-xs font-mono text-zinc-400 mb-1">
+                  Simulador interactivo (clic para ejecutar):
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    onclick="runEmulatorStep(1)"
+                    class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-[#F26430]/20 border border-zinc-700 hover:border-[#F26430] text-xs font-mono text-left text-white transition"
+                  >
+                    1. npm run build
+                  </button>
+                  <button
+                    onclick="runEmulatorStep(2)"
+                    class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-[#F26430]/20 border border-zinc-700 hover:border-[#F26430] text-xs font-mono text-left text-white transition"
+                  >
+                    2. s3 mb (Bucket)
+                  </button>
+                  <button
+                    onclick="runEmulatorStep(3)"
+                    class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-[#F26430]/20 border border-zinc-700 hover:border-[#F26430] text-xs font-mono text-left text-white transition"
+                  >
+                    3. s3 sync ./dist
+                  </button>
+                  <button
+                    onclick="resetEmulatorTerminal()"
+                    class="px-3 py-2 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-mono text-center text-zinc-400 transition"
+                  >
+                    ↺ Limpiar consola
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal interactiva -->
+            <div
+              class="stagger stagger-3 lg:col-span-7 cocha-card overflow-hidden border-zinc-700/80"
+            >
+              <div
+                class="bg-zinc-950 px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                  <span class="ml-2 text-xs font-mono text-zinc-400"
+                    >bash — aws-emulator (us-west-2)</span
+                  >
+                </div>
+                <span class="text-xs font-mono text-[#ff8a5c]"
+                  >LOCAL MEMORY</span
+                >
+              </div>
+              <div
+                id="emulator-terminal"
+                class="p-5 bg-[#070709] font-mono text-xs sm:text-sm text-zinc-200 h-[270px] overflow-y-auto space-y-2.5 leading-relaxed"
+              >
+                <div class="text-zinc-400">
+                  $ export AWS_ENDPOINT_URL="https://127.0.0.1:9297"
+                </div>
+                <div class="text-emerald-400">
+                  ✓ AWS Emulator escuchando en https://127.0.0.1:9297
+                </div>
+                <div class="text-zinc-500 italic">
+                  Haz clic en los pasos 1, 2 y 3 de la izquierda para probar el
+                  despliegue S3 local...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: CIERRE COCHA AI & COMUNIDAD ==================== -->
+      <section class="slide" data-title="Cierre & Comunidad Cocha AI">
+        <div
+          class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+        >
+          <!-- Imagotipo Vertical Cocha AI con Cristo de la Concordia y Sombrero -->
+          <div
+            class="md:col-span-5 flex flex-col items-center justify-center stagger stagger-1"
+          >
+            <div
+              class="cocha-card p-8 flex flex-col items-center justify-center brand-glow"
+            >
+              <svg
+                class="w-56 sm:w-64 h-auto z-10 overflow-visible"
+                viewBox="0 0 500 520"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Imagotipo Vertical Cocha AI"
+              >
+                <!-- Letra A gigante -->
+                <path
+                  d="M168 95H245L332 365H264L247 312H165L148 365H82L168 95Z"
+                  fill="#F26430"
+                />
+                <!-- Silueta blanca del Cristo de la Concordia dentro de la A -->
+                <path
+                  d="M206 176C212 176 216 182 216 190C216 194 215 197 214 199C222 201 229 205 233 210L266 208L269 213C264 218 256 220 249 220L248 228H231L226 237L227 278C221 281 193 281 187 278L188 237L183 228H166L165 220C158 220 150 218 145 213L148 208L181 210C185 205 192 201 200 199C199 197 198 194 198 190C198 182 202 176 206 176Z"
+                  fill="#FFFFFF"
+                />
+
+                <!-- Letra I gigante -->
+                <rect x="358" y="95" width="66" height="270" fill="#F26430" />
+
+                <!-- Sombrero cochabambino inclinado sobre la I -->
+                <g class="hat-float" transform="translate(200, 10) rotate(32) translate(-200, -10)">
+                  <g transform="translate(50 50)">
+                    <ellipse
+                      cx="88"
+                      cy="86"
+                      rx="84"
+                      ry="28"
+                      fill="#FFFFFF"
+                      stroke="#09090b"
+                      stroke-width="6"
+                    />
+                    <path
+                      d="M36 80L46 18C49 8 127 8 130 18L140 80C112 91 64 91 36 80Z"
+                      fill="#FFFFFF"
+                      stroke="#09090b"
+                      stroke-width="6"
+                    />
+                    <ellipse
+                      cx="88"
+                      cy="18"
+                      rx="42"
+                      ry="12"
+                      fill="#FFFFFF"
+                      stroke="#09090b"
+                      stroke-width="5"
+                    />
+                    <path
+                      d="M38 70C65 81 111 81 138 70L140 81C112 92 64 92 36 81Z"
+                      fill="#09090b"
+                    />
+                    <path
+                      d="M76 77L64 48L78 62L88 40L98 62L112 48L100 77Z"
+                      fill="#09090b"
+                    />
+                  </g>
+                </g>
+
+                <!-- Texto 'Cocha' abajo -->
+                <text
+                  x="250"
+                  y="468"
+                  text-anchor="middle"
+                  fill="#F26430"
+                  font-family="Inter, sans-serif"
+                  font-weight="900"
+                  font-size="112"
+                  letter-spacing="-3"
+                >
+                  Cocha
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Checklist final y llamado a la acción -->
+          <div class="md:col-span-7 space-y-5">
+            <div class="stagger stagger-2">
+              <span
+                class="text-xs font-mono uppercase tracking-widest text-[#F26430]"
+                >¡Lo lograste!</span
+              >
+              <h2
+                class="font-display text-3xl sm:text-5xl font-bold text-white mt-1"
+              >
+                Tu siguiente paso en
+                <span class="text-[#F26430]">Cloud &amp; IA</span>
+              </h2>
+            </div>
+
+            <div class="stagger stagger-3 cocha-card p-6 space-y-3.5">
+              <div
+                class="flex items-center gap-3 text-sm sm:text-base text-zinc-200"
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-[#F26430]/20 text-[#ff8a5c] flex items-center justify-center font-bold text-xs"
+                  >1</span
+                >
+                <span
+                  >Sube tu proyecto a <strong>GitHub</strong> incluyendo tu
+                  carpeta <code class="text-[#ff8a5c]">.kiro/</code>.</span
+                >
+              </div>
+              <div
+                class="flex items-center gap-3 text-sm sm:text-base text-zinc-200"
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-[#F26430]/20 text-[#ff8a5c] flex items-center justify-center font-bold text-xs"
+                  >2</span
+                >
+                <span
+                  >Implementa un
+                  <code class="text-[#ff8a5c]">AwsApiRepository</code> cuando
+                  quieras conectarlo a Lambda + DynamoDB.</span
+                >
+              </div>
+              <div
+                class="flex items-center gap-3 text-sm sm:text-base text-zinc-200"
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-[#F26430]/20 text-[#ff8a5c] flex items-center justify-center font-bold text-xs"
+                  >3</span
+                >
+                <span
+                  >Comparte tus avances con la comunidad de
+                  <strong>Cocha AI</strong> en Cochabamba.</span
+                >
+              </div>
+            </div>
+
+            <div class="stagger stagger-4 flex flex-wrap items-center gap-4">
+              <button
+                onclick="goToSlide(0)"
+                class="px-5 py-3 rounded-xl bg-[#F26430] hover:bg-[#e05522] text-white font-semibold text-sm shadow-lg shadow-[#F26430]/25 transition cursor-pointer"
+              >
+                ↺ Reiniciar Presentación
+              </button>
+              <button
+                onclick="toggleOverview()"
+                class="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-sm transition cursor-pointer"
+              >
+                ⊞ Ver todas las diapositivas (G)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal / Vista general de todas las slides (Tecla G) -->
+    <div
+      id="overview-modal"
+      class="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl hidden flex-col p-6 md:p-10 overflow-y-auto"
+    >
+      <div
+        class="max-w-6xl mx-auto w-full flex items-center justify-between mb-6"
+      >
+        <div>
+          <h3 class="font-display text-2xl font-bold text-white">
+            Vista General del Taller
+          </h3>
+          <p class="text-xs font-mono text-zinc-400">
+            Haz clic en una diapositiva para saltar directamente
+          </p>
+        </div>
+        <button
+          onclick="toggleOverview()"
+          class="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-zinc-200 hover:border-[#F26430] cursor-pointer"
+        >
+          Cerrar (ESC)
+        </button>
+      </div>
+      <div
+        id="overview-grid"
+        class="max-w-6xl mx-auto w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+      ></div>
+    </div>
+
+    <!-- Barra de progreso inferior -->
+    <div class="fixed bottom-0 left-0 right-0 h-1 bg-zinc-900 z-40">
+      <div
+        id="progress-bar"
+        class="h-full bg-gradient-to-r from-[#B86B61] via-[#F26430] to-[#ff966b] transition-all duration-500"
+        style="width: 14.28%"
+      ></div>
+    </div>
+
+    <!-- Controles flotantes inferiores -->
+    <nav
+      class="fixed bottom-4 right-5 z-40 flex items-center gap-2 bg-zinc-950/90 border border-zinc-800/90 backdrop-blur-md px-3 py-1.5 rounded-2xl shadow-2xl"
+    >
+      <button
+        onclick="prevSlide()"
+        class="p-2 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition cursor-pointer"
+        title="Anterior (←)"
+      >
+        ◀
+      </button>
+      <span id="slide-counter" class="px-2.5 font-mono text-xs text-zinc-300"
+        >01 / 07</span
+      >
+      <button
+        onclick="nextSlide()"
+        class="p-2 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition cursor-pointer"
+        title="Siguiente (→ / Espacio)"
+      >
+        ▶
+      </button>
+      <div class="w-px h-4 bg-zinc-800 mx-0.5"></div>
+      <button
+        onclick="toggleOverview()"
+        class="p-2 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-[#F26430] transition cursor-pointer text-xs font-mono"
+        title="Vista general (G)"
+      >
+        ⊞
+      </button>
+      <button
+        onclick="toggleFullscreen()"
+        class="p-2 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-[#F26430] transition cursor-pointer text-xs font-mono"
+        title="Pantalla completa (F)"
+      >
+        ⛶
+      </button>
+    </nav>
+
+    <script>
+      // ==========================================
+      // 1. NAVEGACIÓN DE SLIDES, TECLADO Y SWIPE
+      // ==========================================
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const totalSlides = slides.length;
+      function getSlideIndexFromUrl() {
+        const slideNumber = Number(
+          new URLSearchParams(window.location.search).get("slide"),
+        );
+        return Number.isInteger(slideNumber) &&
+          slideNumber >= 1 &&
+          slideNumber <= totalSlides
+          ? slideNumber - 1
+          : 0;
+      }
+
+      let currentIndex = getSlideIndexFromUrl();
+
+      function updateSlideUrl(replace = false) {
+        const url = new URL(window.location.href);
+        const slideNumber = String(currentIndex + 1);
+        if (url.searchParams.get("slide") === slideNumber) return;
+
+        url.searchParams.set("slide", slideNumber);
+        if (replace) {
+          window.history.replaceState({ slide: currentIndex + 1 }, "", url);
+        } else {
+          window.history.pushState({ slide: currentIndex + 1 }, "", url);
+        }
+      }
+
+      function updateSlides(updateUrl = true) {
+        slides.forEach((slide, idx) => {
+          slide.classList.remove("active", "prev");
+          if (idx === currentIndex) {
+            slide.classList.add("active");
+          } else if (idx < currentIndex) {
+            slide.classList.add("prev");
+          }
+        });
+
+        const counterEl = document.getElementById("slide-counter");
+        const progressEl = document.getElementById("progress-bar");
+        counterEl.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+        progressEl.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+        if (updateUrl) updateSlideUrl();
+      }
+
+      updateSlides(false);
+      updateSlideUrl(true);
+
+      window.addEventListener("popstate", () => {
+        currentIndex = getSlideIndexFromUrl();
+        updateSlides(false);
+      });
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          currentIndex++;
+          updateSlides();
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateSlides();
+        }
+      }
+
+      function goToSlide(index) {
+        if (index >= 0 && index < totalSlides) {
+          currentIndex = index;
+          updateSlides();
+          const modal = document.getElementById("overview-modal");
+          if (!modal.classList.contains("hidden")) {
+            toggleOverview();
+          }
+        }
+      }
+
+      // Vista general (Grid)
+      function toggleOverview() {
+        const modal = document.getElementById("overview-modal");
+        const grid = document.getElementById("overview-grid");
+        const isHidden = modal.classList.contains("hidden");
+
+        if (isHidden) {
+          grid.innerHTML = slides
+            .map((s, idx) => {
+              const title = s.getAttribute("data-title") || `Slide ${idx + 1}`;
+              const activeClass =
+                idx === currentIndex
+                  ? "border-[#F26430] bg-[#F26430]/10"
+                  : "border-zinc-800 bg-zinc-900/70";
+              return `
+            <button onclick="goToSlide(${idx})" class="p-5 rounded-xl border ${activeClass} hover:border-[#F26430] text-left transition cursor-pointer">
+              <div class="text-xs font-mono text-[#F26430] mb-1">SLIDE ${String(idx + 1).padStart(2, "0")}</div>
+              <div class="font-bold text-white text-base">${title}</div>
+            </button>
+          `;
+            })
+            .join("");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        } else {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key.toLowerCase() === "g") {
+          toggleOverview();
+        } else if (e.key.toLowerCase() === "f") {
+          toggleFullscreen();
+        } else if (e.key === "Escape") {
+          const modal = document.getElementById("overview-modal");
+          if (!modal.classList.contains("hidden")) toggleOverview();
+        }
+      });
+
+      // Soporte táctil (Swipe horizontal)
+      let touchStartX = 0;
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true },
+      );
+
+      document.addEventListener(
+        "touchend",
+        (e) => {
+          const diff = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 55) {
+            if (diff > 0) nextSlide();
+            else prevSlide();
+          }
+        },
+        { passive: true },
+      );
+
+      // ==========================================
+      // 2. INSPECTOR DE ARCHIVOS DEL REPO (SLIDE 4)
+      // ==========================================
+      const repoDetails = {
+        steering: {
+          path: ".kiro/steering/architecture.md",
+          badge: "Contexto Permanente",
+          desc: "Define las reglas innegociables del proyecto: separar la interfaz visual de la persistencia y mantener los cálculos de saldo en funciones puras tipadas.",
+          code: `---\ninclusion: always\n---\n# Arquitectura del Proyecto\n- Separa estrictamente src/components/ de src/services/.\n- Cálculos de saldo y porcentaje en funciones puras.\n- BudgetRepository listo para localStorage hoy y AWS mañana.`,
+        },
+        specs: {
+          path: ".kiro/specs/presupuesto-mensual/tasks.md",
+          badge: "Plan Ejecutable",
+          desc: "Desglosa la web en 5 tareas ordenadas después de aprobar requirements.md y design.md. Kiro las ejecuta una por una con trazabilidad.",
+          code: `# Tareas de Implementación\n- [x] Tarea 1: Tipos en src/types/budget.ts y métricas\n- [x] Tarea 2: Interfaz BudgetRepository + localStorage\n- [ ] Tarea 3: BudgetSummary.tsx y ExpenseForm.tsx\n- [ ] Tarea 4: ExpenseList.tsx con filtro por categoría\n- [ ] Tarea 5: Integrar en src/pages/index.astro`,
+        },
+        hook: {
+          path: ".kiro/hooks/budget-integrity.json",
+          badge: "Automatización",
+          desc: 'Cada vez que editas un componente o servicio en TypeScript, Kiro verifica que no existan tipos "any" y corre astro check automáticamente.',
+          code: `{\n  "when": {\n    "type": "fileEdited",\n    "patterns": ["^src/(components|services|types)/.*\\\\.(ts|tsx)$"]\n  },\n  "then": {\n    "type": "askAgent",\n    "prompt": "Verifica tipos estrictos y ejecuta npx astro check"\n  }\n}`,
+        },
+        types: {
+          path: "src/types/budget.ts",
+          badge: "Lógica Pura",
+          desc: "Modelos de dominio y función calculateBudgetMetrics() totalmente independiente de React o del navegador.",
+          code: `export function calculateBudgetMetrics(state: BudgetState) {\n  const totalExpenses = state.transactions\n    .filter((t) => t.type === 'expense')\n    .reduce((acc, t) => acc + t.amount, 0);\n  const remaining = state.monthlyBudget - totalExpenses;\n  return { totalExpenses, remaining, isLowBudget: remaining <= state.monthlyBudget * 0.15 };\n}`,
+        },
+        repo: {
+          path: "src/services/budgetRepository.ts",
+          badge: "Clave Serverless",
+          desc: "El contrato que desacopla el frontend: hoy usa localStorageRepo.ts y mañana puede conectarse a API Gateway + Lambda + DynamoDB.",
+          code: `export interface BudgetRepository {\n  load(): BudgetState;\n  save(state: BudgetState): void;\n}\n// Hoy: LocalStorageBudgetRepository\n// Mañana: AwsServerlessBudgetRepository`,
+        },
+        astro: {
+          path: "src/pages/index.astro",
+          badge: "Isla Interactiva",
+          desc: "Astro entrega HTML estático ultrarrápido (ideal para S3) e hidrata únicamente el componente interactivo BudgetApp con client:load.",
+          code: `---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport BudgetApp from '../components/BudgetApp';\n---\n<BaseLayout title="Mi Presupuesto Mensual">\n  <BudgetApp client:load />\n</BaseLayout>`,
+        },
+        emulator: {
+          path: "scripts/deploy-s3-emulator.sh",
+          badge: "AWS Emulator $0",
+          desc: "Construye el sitio estático dist/ y lo sincroniza contra un bucket S3 local usando el endpoint oficial de AWS Emulator.",
+          code: `npm run build\naws --endpoint-url="https://127.0.0.1:9297" s3 mb s3://mi-presupuesto-web-local\naws --endpoint-url="https://127.0.0.1:9297" s3 sync ./dist s3://mi-presupuesto-web-local`,
+        },
+      };
+
+      function selectRepoFile(key) {
+        const item = repoDetails[key];
+        if (!item) return;
+
+        document.querySelectorAll(".repo-btn").forEach((btn) => {
+          btn.classList.remove(
+            "bg-[#F26430]/20",
+            "border-[#F26430]/50",
+            "text-white",
+          );
+          btn.classList.add("border-transparent", "text-zinc-300");
+        });
+
+        const activeBtn = document.getElementById(`btn-file-${key}`);
+        if (activeBtn) {
+          activeBtn.classList.add(
+            "bg-[#F26430]/20",
+            "border-[#F26430]/50",
+            "text-white",
+          );
+          activeBtn.classList.remove("border-transparent", "text-zinc-300");
+        }
+
+        document.getElementById("inspector-path").textContent = item.path;
+        document.getElementById("inspector-badge").textContent = item.badge;
+        document.getElementById("inspector-desc").textContent = item.desc;
+        document.getElementById("inspector-code").textContent = item.code;
+      }
+
+      // ==========================================
+      // 3. SIMULADOR DE TERMINAL AWS EMULATOR
+      // ==========================================
+      function appendTerminalLine(html) {
+        const term = document.getElementById("emulator-terminal");
+        const div = document.createElement("div");
+        div.innerHTML = html;
+        term.appendChild(div);
+        term.scrollTop = term.scrollHeight;
+      }
+
+      function runEmulatorStep(step) {
+        if (step === 1) {
+          appendTerminalLine(
+            '<span class="text-[#ff8a5c]">$ npm run build</span>',
+          );
+          setTimeout(() => {
+            appendTerminalLine(
+              '<span class="text-zinc-400">  building client (vite) → dist/_astro/BudgetApp.js (42.8 kB)</span>',
+            );
+            appendTerminalLine(
+              '<span class="text-emerald-400">✓ [build] 1 page(s) built in 1.18s → ./dist/index.html</span>',
+            );
+          }, 250);
+        } else if (step === 2) {
+          appendTerminalLine(
+            '<span class="text-[#ff8a5c]">$ aws --endpoint-url="https://127.0.0.1:9297" s3 mb s3://mi-presupuesto-web-local</span>',
+          );
+          setTimeout(() => {
+            appendTerminalLine(
+              '<span class="text-emerald-400">make_bucket: mi-presupuesto-web-local</span>',
+            );
+          }, 250);
+        } else if (step === 3) {
+          appendTerminalLine(
+            '<span class="text-[#ff8a5c]">$ aws --endpoint-url="https://127.0.0.1:9297" s3 sync ./dist s3://mi-presupuesto-web-local</span>',
+          );
+          setTimeout(() => {
+            appendTerminalLine(
+              '<span class="text-zinc-300">upload: dist/index.html to s3://mi-presupuesto-web-local/index.html</span>',
+            );
+            appendTerminalLine(
+              '<span class="text-zinc-300">upload: dist/_astro/BudgetApp.js to s3://mi-presupuesto-web-local/_astro/BudgetApp.js</span>',
+            );
+            appendTerminalLine(
+              '<span class="text-emerald-400 font-semibold">✓ Sincronización S3 local completada ($0.00)</span>',
+            );
+          }, 300);
+        }
+      }
+
+      function resetEmulatorTerminal() {
+        const term = document.getElementById("emulator-terminal");
+        term.innerHTML = `
+        <div class="text-zinc-400">$ export AWS_ENDPOINT_URL="https://127.0.0.1:9297"</div>
+        <div class="text-emerald-400">✓ AWS Emulator escuchando en https://127.0.0.1:9297</div>
+      `;
+      }
+
+      // ==========================================
+      // 4. FONDO ANIMADO DE PARTÍCULAS COCHA AI
+      // ==========================================
+      window.addEventListener("load", () => {
+        const canvas = document.getElementById("circuit-canvas");
+        const ctx = canvas.getContext("2d");
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        window.addEventListener("resize", () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const nodeCount = Math.min(36, Math.floor((width * height) / 38000));
+        const nodes = Array.from({ length: nodeCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 2 + 1.2,
+          isOrange: Math.random() > 0.35,
+        }));
+
+        function animateBg() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < 155) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                const alpha = (1 - dist / 155) * 0.16;
+                ctx.strokeStyle = a.isOrange
+                  ? `rgba(242, 100, 48, ${alpha})`
+                  : `rgba(184, 107, 97, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = a.isOrange
+              ? "rgba(242, 100, 48, 0.45)"
+              : "rgba(184, 107, 97, 0.4)";
+            ctx.fill();
+          }
+
+          requestAnimationFrame(animateBg);
+        }
+
+        animateBg();
+      });
+    </script>
+  </body>
+</html>
